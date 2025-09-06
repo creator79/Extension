@@ -1,0 +1,46 @@
+{
+  "name": "gemini-ai-commit-msg",
+  "displayName": "Gemini AI Commit Message",
+  "description": "Generate intelligent commit messages with Google Gemini AI",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:extension.generateCommitMsg",
+    "onCommand:extension.geminiCommitShell"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.generateCommitMsg",
+        "title": "Generate AI Commit Message"
+      },
+      {
+        "command": "extension.geminiCommitShell",
+        "title": "AI Commit Message from Shell"
+      }
+    ]
+  },
+  "scripts": {
+    "pretest": "npm run lint",
+    "lint": "npx eslint . --ext .js",
+    "dev": "code --extensionDevelopmentPath=$(pwd)",
+    "watch": "nodemon --watch . --ext js --exec 'npm run dev'",
+    "test": "npx vscode-test",
+    "package": "npx vsce package",
+    "publish": "npx vsce publish"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.7.0",
+    "node-fetch": "^2.6.7",
+    "simple-git": "^3.19.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.35.0",
+    "nodemon": "^3.1.10",
+    "vsce": "^2.15.0",
+    "vscode-test": "^1.6.1"
+  }
+}
